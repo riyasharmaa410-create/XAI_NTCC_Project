@@ -286,11 +286,12 @@ def dashboard():
 
         st.info(
             """
-            No model is currently active.
+            A pre-trained Random Forest model is already active.
 
-            Go to **📂 Dataset Upload** from the sidebar to upload
-            a dataset, select the target column, and train the
-            Random Forest model.
+            This app ships with the built-in UCI Breast Cancer model
+            (30 features), so the **🔮 Prediction** page works right
+            away. Uploading a dataset on **📂 Dataset Upload** is
+            optional, and only needed to train a new model.
             """
         )
 
@@ -333,8 +334,9 @@ def dashboard():
 
         st.write(
             """
-            Use the **Dataset Upload** page from the sidebar
-            to begin the project workflow.
+            Open the **🔮 Prediction** page from the sidebar to use the
+            built-in model, or go to **📂 Dataset Upload** to train a
+            new model on your own dataset.
             """
         )
 
