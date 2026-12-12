@@ -359,7 +359,7 @@ pages = [
     ),
 
     st.Page(
-        "2_🔍_SHAP_Explanation.py",
+        "2_Feature_Explanation.py",
         title="Feature Explanation",
         icon="🔍"
     ),
