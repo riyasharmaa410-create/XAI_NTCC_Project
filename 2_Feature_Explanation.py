@@ -50,6 +50,18 @@ model_available = (
     and all(key in uploaded_results for key in required_keys)
 )
 
+# Fall back to the built-in UCI Breast Cancer model, using the same model files as the Prediction page, so this page works without an upload.
+import os, joblib
+_bdir = os.path.dirname(os.path.abspath(__file__))
+_mdir = os.path.join(_bdir, "model")
+_p = [os.path.join(_mdir, n) for n in ("xai_random_forest_model.pkl", "X_test.csv", "y_test.csv", "feature_names.pkl")]
+_ok = (not model_available) and all(os.path.isfile(x) for x in _p)
+_bm = joblib.load(_p[0]) if _ok else None
+_bx = pd.read_csv(_p[1]) if _ok else None
+_by = pd.read_csv(_p[2]).squeeze() if _ok else None
+_bf = joblib.load(_p[3]) if _ok else None
+uploaded_results = {"model": _bm, "task": "classification", "target": "diagnosis", "feature_names": _bf, "X_test": _bx, "y_test": _by, "y_pred": _bm.predict(_bx) if _ok else None, "source": "builtin"} if _ok else uploaded_results
+model_available = model_available or _ok
 if not model_available:
     st.warning(
         """
@@ -134,7 +146,7 @@ with col4:
     st.metric("Test Samples", len(X_test))
 
 st.caption(
-    "This page uses the model currently trained on the Dataset Upload page."
+        "This page uses the built-in UCI Breast Cancer model." if uploaded_results.get("source") == "builtin" else "This page uses the model currently trained on the Dataset Upload page."
 )
 
 st.divider()
