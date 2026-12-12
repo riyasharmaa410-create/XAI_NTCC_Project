@@ -53,7 +53,7 @@ model_available = (
 # Fall back to the built-in UCI Breast Cancer model, using the same model files as the Prediction page, so this page works without an upload.
 import os, joblib
 _bdir = os.path.dirname(os.path.abspath(__file__))
-_mdir = os.path.join(_bdir, "model")
+_mdir = _bdir
 _p = [os.path.join(_mdir, n) for n in ("xai_random_forest_model.pkl", "X_test.csv", "y_test.csv", "feature_names.pkl")]
 _ok = (not model_available) and all(os.path.isfile(x) for x in _p)
 _bm = joblib.load(_p[0]) if _ok else None
